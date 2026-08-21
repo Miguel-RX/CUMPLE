@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños, Mamá</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+
+  /* ============================================================
+     CÓMO PERSONALIZAR ESTA CARTA
+     1. Reemplaza los textos entre las etiquetas <p> dentro de
+        la sección "letter-body" por tus propias palabras.
+     2. En la sección "gallery", cambia cada src="..." de
+        las imágenes (ahora mismo son marcadores de color) por
+        la ruta o el link a tus propias fotos.
+     3. Cambia el nombre "Mamá" y la fecha si quieres algo más
+        específico.
+     ============================================================ */
+
+  :root{
+    --blush: #F9E4E7;
+    --blush-soft: #FCEFF0;
+    --rose: #D88C9A;
+    --rose-deep: #B85C6F;
+    --sage: #9CAF88;
+    --cream: #FDF8F3;
+    --plum: #4A3540;
+    --plum-soft: #6b5860;
+    --gold: #C9A66B;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin: 0;
+    background: linear-gradient(180deg, var(--blush) 0%, var(--blush-soft) 35%, var(--cream) 100%);
+    color: var(--plum);
+    font-family: 'Lora', serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+  }
+
+  /* ---------- Pétalos flotantes de fondo ---------- */
+  .petals{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .petal{
+    position: absolute;
+    opacity: 0.45;
+    animation: float-down linear infinite;
+  }
+  @keyframes float-down{
+    0%   { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    z-index: 1;
+    padding: 4.5rem 1.5rem 2rem;
+    text-align: center;
+  }
+
+  .vine-wrap{
+    max-width: 640px;
+    margin: 0 auto 0.5rem;
+  }
+  .vine-wrap svg{
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .vine-path{
+    fill: none;
+    stroke: var(--sage);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: draw-vine 2.6s ease forwards 0.3s;
+  }
+  @keyframes draw-vine{
+    to{ stroke-dashoffset: 0; }
+  }
+  .vine-flower{
+    opacity: 0;
+    animation: bloom 0.6s ease forwards;
+  }
+  .vine-flower.f1{ animation-delay: 1.1s; }
+  .vine-flower.f2{ animation-delay: 1.6s; }
+  .vine-flower.f3{ animation-delay: 2.1s; }
+  .vine-flower.f4{ animation-delay: 2.5s; }
+  @keyframes bloom{
+    from{ opacity: 0; transform: scale(0.2); transform-origin: center; }
+    to{ opacity: 1; transform: scale(1); }
+  }
+
+  .eyebrow{
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    color: var(--rose-deep);
+    margin: 0 0 0.3rem;
+  }
+
+  h1{
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    margin: 0 0 0.6rem;
+    color: var(--plum);
+    letter-spacing: 0.5px;
+    animation: fade-up 1s ease forwards 0.4s;
+    opacity: 0;
+  }
+
+  .hero-sub{
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: var(--plum-soft);
+    max-width: 480px;
+    margin: 0 auto;
+    animation: fade-up 1s ease forwards 0.7s;
+    opacity: 0;
+  }
+
+  @keyframes fade-up{
+    from{ opacity: 0; transform: translateY(14px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- CARTA ---------- */
+  .letter{
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 1rem auto 3rem;
+    padding: 0 1.5rem;
+  }
+
+  .letter-body{
+    background: var(--cream);
+    border-radius: 6px;
+    padding: clamp(1.8rem, 5vw, 3.2rem);
+    box-shadow: 0 20px 45px -25px rgba(74, 53, 64, 0.35), 0 2px 8px rgba(74,53,64,0.06);
+    position: relative;
+  }
+
+  .letter-body::before{
+    content: "";
+    position: absolute;
+    top: 14px; left: 14px; right: 14px; bottom: 14px;
+    border: 1px solid rgba(201, 166, 107, 0.35);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+
+  .letter-body p{
+    font-size: clamp(1rem, 1.6vw, 1.12rem);
+    margin: 0 0 1.2rem;
+    color: var(--plum);
+  }
+
+  .letter-body p:first-of-type::first-letter{
+    font-family: 'Playfair Display', serif;
+    font-size: 3.4rem;
+    float: left;
+    line-height: 0.8;
+    padding: 0.08em 0.1em 0 0;
+    color: var(--rose-deep);
+    font-style: italic;
+  }
+
+  .signoff{
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    color: var(--rose-deep);
+    margin-top: 1.6rem;
+    text-align: right;
+  }
+
+  /* ---------- GALERÍA ---------- */
+  .gallery-section{
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto 3.5rem;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .gallery-tag{
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.8rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    border: 1px solid var(--rose);
+    border-radius: 999px;
+    padding: 0.35rem 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .gallery-title{
+    font-family: 'Dancing Script', cursive;
+    color: var(--rose-deep);
+    font-size: clamp(1.6rem, 3.6vw, 2.1rem);
+    margin: 0 0 2.2rem;
+  }
+
+  .gallery{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2.6rem 1.6rem;
+  }
+
+  .polaroid{
+    position: relative;
+    background: #fff;
+    padding: 12px 12px 34px;
+    box-shadow: 0 12px 25px -12px rgba(74,53,64,0.4);
+    width: 100%;
+    flex: 0 1 210px;
+    max-width: 210px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .polaroid:nth-child(1){ transform: rotate(-6deg); }
+  .polaroid:nth-child(2){ transform: rotate(4deg); }
+  .polaroid:nth-child(3){ transform: rotate(-3deg); }
+  .polaroid:nth-child(4){ transform: rotate(5deg); }
+  .polaroid:nth-child(5){ transform: rotate(-2deg); }
+  .polaroid:hover{
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 0 18px 32px -14px rgba(74,53,64,0.5);
+    z-index: 3;
+  }
+
+  .polaroid .frame{
+    position: relative;
+    overflow: hidden;
+    cursor: zoom-in;
+  }
+
+  .polaroid img{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Lupa que aparece al pasar el mouse, indicando que se puede hacer zoom */
+  .zoom-hint{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(74,53,64,0.0);
+    opacity: 0;
+    transition: opacity 0.25s ease, background 0.25s ease;
+  }
+  .polaroid .frame:hover .zoom-hint{
+    opacity: 1;
+    background: rgba(74,53,64,0.28);
+  }
+  .zoom-hint svg{
+    width: 30px;
+    height: 30px;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.35));
+  }
+
+  .polaroid figcaption{
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    color: var(--plum-soft);
+    text-align: center;
+    padding-top: 10px;
+  }
+
+  /* Marcador de color por si aún no hay foto cargada */
+  .placeholder-img{
+    width: 100%;
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--rose) 100%);
+    color: #fff;
+    font-family: 'Lora', serif;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 0.5rem;
+  }
+
+  /* ---------- Flores que enmarcan cada foto ---------- */
+  .corner-flower{
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(74,53,64,0.25));
+  }
+  .corner-flower.tl{ top: -12px; left: -12px; transform: rotate(-10deg); }
+  .corner-flower.br{ bottom: 22px; right: -12px; transform: rotate(15deg); }
+
+  /* ---------- Lightbox (zoom de fotos) ---------- */
+  .lightbox{
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(74, 53, 64, 0.82);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+  }
+  .lightbox.active{
+    opacity: 1;
+    visibility: visible;
+  }
+  .lightbox-content{
+    position: relative;
+    max-width: min(90vw, 560px);
+    text-align: center;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+  }
+  .lightbox.active .lightbox-content{ transform: scale(1); }
+  .lightbox-content img{
+    width: 100%;
+    max-height: 76vh;
+    object-fit: contain;
+    border: 8px solid #fff;
+    box-shadow: 0 25px 60px -20px rgba(0,0,0,0.6);
+    background: #fff;
+  }
+  .lightbox-caption{
+    font-family: 'Dancing Script', cursive;
+    color: #fff;
+    font-size: 1.4rem;
+    margin-top: 1rem;
+  }
+  .lightbox-close{
+    position: absolute;
+    top: -18px;
+    right: -18px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--rose-deep);
+    border: none;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  }
+  .lightbox-close:focus-visible,
+  .polaroid .frame:focus-visible{
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 1rem 1.5rem 3rem;
+    color: var(--plum-soft);
+    font-size: 0.85rem;
+  }
+
+  footer .heart{ color: var(--rose-deep); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 640px){
+    .gallery{
+      gap: 2.2rem 1rem;
+    }
+    .polaroid{
+      flex-basis: 78%;
+      max-width: 240px;
+    }
+    .polaroid:nth-child(1),
+    .polaroid:nth-child(2),
+    .polaroid:nth-child(3),
+    .polaroid:nth-child(4),
+    .polaroid:nth-child(5){
+      transform: rotate(-2deg);
+    }
+    .corner-flower{ width: 28px; height: 28px; }
+    .letter-body p:first-of-type::first-letter{
+      font-size: 2.6rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="petals" aria-hidden="true">
+    <svg class="petal" style="left:8%; width:22px; animation-duration:14s; animation-delay:0s;" viewBox="0 0 24 24"><path fill="#D88C9A" d="M12 2c3 4 3 8 0 12-3-4-3-8 0-12z"/></svg>
+    <svg class="petal" style="left:22%; width:16px; animation-duration:18s; animation-delay:3s;" viewBox="0 0 24 24"><path fill="#9CAF88" d="M12 2c3 4 3 8 0 12-3-4-3-8 0-12z"/></svg>
+    <svg class="petal" style="left:40%; width:20px; animation-duration:16s; animation-delay:6s;" viewBox="0 0 24 24"><path fill="#C9A66B" d="M12 2c3 4 3 8 0 12-3-4-3-8 0-12z"/></svg>
+    <svg class="petal" style="left:60%; width:18px; animation-duration:20s; animation-delay:1s;" viewBox="0 0 24 24"><path fill="#D88C9A" d="M12 2c3 4 3 8 0 12-3-4-3-8 0-12z"/></svg>
+    <svg class="petal" style="left:78%; width:24px; animation-duration:15s; animation-delay:4s;" viewBox="0 0 24 24"><path fill="#9CAF88" d="M12 2c3 4 3 8 0 12-3-4-3-8 0-12z"/></svg>
+    <svg class="petal" style="left:90%; width:16px; animation-duration:19s; animation-delay:8s;" viewBox="0 0 24 24"><path fill="#D88C9A" d="M12 2c3 4 3 8 0 12-3-4-3-8 0-12z"/></svg>
+  </div>
+
+  <section class="hero">
+    <div class="vine-wrap">
+      <svg viewBox="0 0 600 90" xmlns="http://www.w3.org/2000/svg">
+        <path class="vine-path" d="M20,60 C120,10 180,90 260,45 C320,12 340,70 400,40 C450,15 500,55 580,25"/>
+        <g class="vine-flower f1" transform="translate(120,25)">
+          <circle r="4" fill="#D88C9A"/><circle r="4" cx="8" fill="#D88C9A"/><circle r="4" cx="4" cy="7" fill="#D88C9A"/><circle r="4" cx="4" cy="-7" fill="#D88C9A"/><circle r="2.4" cx="4" cy="0" fill="#C9A66B"/>
+        </g>
+        <g class="vine-flower f2" transform="translate(260,45)">
+          <circle r="3.6" fill="#9CAF88"/><circle r="3.6" cx="7" fill="#9CAF88"/><circle r="3.6" cx="3.5" cy="6" fill="#9CAF88"/><circle r="3.6" cx="3.5" cy="-6" fill="#9CAF88"/><circle r="2" cx="3.5" cy="0" fill="#C9A66B"/>
+        </g>
+        <g class="vine-flower f3" transform="translate(400,40)">
+          <circle r="4" fill="#D88C9A"/><circle r="4" cx="8" fill="#D88C9A"/><circle r="4" cx="4" cy="7" fill="#D88C9A"/><circle r="4" cx="4" cy="-7" fill="#D88C9A"/><circle r="2.4" cx="4" cy="0" fill="#C9A66B"/>
+        </g>
+        <g class="vine-flower f4" transform="translate(520,38)">
+          <circle r="3.6" fill="#9CAF88"/><circle r="3.6" cx="7" fill="#9CAF88"/><circle r="3.6" cx="3.5" cy="6" fill="#9CAF88"/><circle r="3.6" cx="3.5" cy="-6" fill="#9CAF88"/><circle r="2" cx="3.5" cy="0" fill="#C9A66B"/>
+        </g>
+      </svg>
+    </div>
+    <p class="eyebrow">Para la mujer más especial</p>
+    <h1>Feliz Cumpleaños, Mamá</h1>
+    <p class="hero-sub">Una pequeña carta escrita con todo mi cariño, solo para ti.</p>
+  </section>
+
+  <section class="letter">
+    <div class="letter-body">
+      <p>Feliz cumpleaños, mamá. Hoy quiero tomarme un momento para decirte todo lo que a veces se queda entre los días y no alcanzo a decirte. Gracias por cada mañana en la que estuviste ahí, por cada palabra de aliento y por el amor tan simple y tan grande con el que has llenado mi vida.</p>
+      <p>No siempre te lo digo, pero admiro tu fuerza, tu paciencia y esa manera tan tuya de hacer que todo se sienta mejor con solo estar cerca. Cada año que pasa aprendo un poco más de ti, y cada año te quiero un poco más.</p>
+      <p>Hoy es tu día, y quiero que sepas que eres profundamente amada, celebrada y admirada. Que este nuevo año te traiga toda la calma, la alegría y el cariño que tú siempre le das a los demás.</p>
+      <p>Feliz cumpleaños, mamá. Gracias por todo lo que eres.</p>
+      <p class="signoff">Con todo mi amor 🤍</p>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <span class="gallery-tag">Recuerdos</span>
+    <h2 class="gallery-title">Algunos momentos juntas</h2>
+
+    <!--
+      Para poner tus propias fotos: en cada <img>, reemplaza el
+      atributo src="..." por la ruta o el link a tu foto
+      (por ejemplo src="foto1.jpg"), y cambia el texto del
+      <figcaption> por la descripción que quieras.
+      Haz clic sobre cualquier foto para verla en grande (zoom).
+    -->
+    <div class="gallery">
+
+      <figure class="polaroid">
+        <div class="corner-flower tl">
+          <svg viewBox="0 0 24 24"><g transform="translate(12,12)"><circle r="4.2" fill="#D88C9A"/><circle r="4.2" cx="7.5" fill="#D88C9A"/><circle r="4.2" cx="3.7" cy="6.5" fill="#D88C9A"/><circle r="4.2" cx="3.7" cy="-6.5" fill="#D88C9A"/><circle r="2.4" cx="3.7" fill="#C9A66B"/></g></svg>
+        </div>
+        <div class="corner-flower br">
+          <svg viewBox="0 0 24 24"><g transform="translate(12,12)"><circle r="3.4" fill="#9CAF88"/><circle r="3.4" cx="6" fill="#9CAF88"/><circle r="3.4" cx="3" cy="5.2" fill="#9CAF88"/><circle r="3.4" cx="3" cy="-5.2" fill="#9CAF88"/><circle r="1.8" cx="3" fill="#C9A66B"/></g></svg>
+        </div>
+        <div class="frame" tabindex="0" role="button" aria-label="Ver foto en grande: Un momento lindo">
+            <div class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+            <img src="CUMPLE\foto1.jpeg" alt="Un momento lindo">
+        </div>
+        <figcaption>Un momento lindo</figcaption>
+      </figure>
+
+      <figure class="polaroid">
+        <div class="corner-flower tl">
+          <svg viewBox="0 0 24 24"><g transform="translate(12,12)"><circle r="3.6" fill="#9CAF88"/><circle r="3.6" cx="6.4" fill="#9CAF88"/><circle r="3.6" cx="3.2" cy="5.6" fill="#9CAF88"/><circle r="3.6" cx="3.2" cy="-5.6" fill="#9CAF88"/><circle r="2" cx="3.2" fill="#C9A66B"/></g></svg>
+        </div>
+        <div class="corner-flower br">
+          <svg viewBox="0 0 24 24"><g transform="translate(12,12)"><circle r="4.2" fill="#D88C9A"/><circle r="4.2" cx="7.5" fill="#D88C9A"/><circle r="4.2" cx="3.7" cy="6.5" fill="#D88C9A"/><circle r="4.2" cx="3.7" cy="-6.5" fill="#D88C9A"/><circle r="2.4" cx="3.7" fill="#C9A66B"/></g></svg>
+        </div>
+        <div class="frame" tabindex="0" role="button" aria-label="Ver foto en grande: Siempre juntas">
+          <img src="CUMPLE\foto2.jpeg" alt="Siempre juntas">
+          <div class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        </div>
+        <figcaption>Lugares visitados</figcaption>
+      </figure>
+
+      <figure class="polaroid">
+        <div class="corner-flower tl">
+          <svg viewBox="0 0 24 24"><g transform="translate(12,12)"><circle r="4.2" fill="#D88C9A"/><circle r="4.2" cx="7.5" fill="#D88C9A"/><circle r="4.2" cx="3.7" cy="6.5" fill="#D88C9A"/><circle r="4.2" cx="3.7" cy="-6.5" fill="#D88C9A"/><circle r="2.4" cx="3.7" fill="#C9A66B"/></g></svg>
+        </div>
+        <div class="corner-flower br">
+          <svg viewBox="0 0 24 24"><g transform="translate(12,12)"><circle r="3.4" fill="#9CAF88"/><circle r="3.4" cx="6" fill="#9CAF88"/><circle r="3.4" cx="3" cy="5.2" fill="#9CAF88"/><circle r="3.4" cx="3" cy="-5.2" fill="#9CAF88"/><circle r="1.8" cx="3" fill="#C9A66B"/></g></svg>
+        </div>
+        <div class="frame" tabindex="0" role="button" aria-label="Ver foto en grande: Momentos que atesoro">
+          <img src="CUMPLE\foto3.jpeg" alt="Momentos que atesoro">
+          <div class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        </div>
+        <figcaption>Momentos que atesoro</figcaption>
+      </figure>
+
+      <figure class="polaroid">
+        <div class="corner-flower tl">
+          <svg viewBox="0 0 24 24"><g transform="translate(12,12)"><circle r="3.6" fill="#9CAF88"/><circle r="3.6" cx="6.4" fill="#9CAF88"/><circle r="3.6" cx="3.2" cy="5.6" fill="#9CAF88"/><circle r="3.6" cx="3.2" cy="-5.6" fill="#9CAF88"/><circle r="2" cx="3.2" fill="#C9A66B"/></g></svg>
+        </div>
+        <div class="corner-flower br">
+          <svg viewBox="0 0 24 24"><g transform="translate(12,12)"><circle r="4.2" fill="#D88C9A"/><circle r="4.2" cx="7.5" fill="#D88C9A"/><circle r="4.2" cx="3.7" cy="6.5" fill="#D88C9A"/><circle r="4.2" cx="3.7" cy="-6.5" fill="#D88C9A"/><circle r="2.4" cx="3.7" fill="#C9A66B"/></g></svg>
+        </div>
+        <div class="frame" tabindex="0" role="button" aria-label="Ver foto en grande: Tardes de risas">
+          <img src="CUMPLE\foto4.jpeg" alt="Tardes de risas">
+          <div class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        </div>
+        <figcaption>Día importante</figcaption>
+      </figure>
+
+      <figure class="polaroid">
+        <div class="corner-flower tl">
+          <svg viewBox="0 0 24 24"><g transform="translate(12,12)"><circle r="4.2" fill="#D88C9A"/><circle r="4.2" cx="7.5" fill="#D88C9A"/><circle r="4.2" cx="3.7" cy="6.5" fill="#D88C9A"/><circle r="4.2" cx="3.7" cy="-6.5" fill="#D88C9A"/><circle r="2.4" cx="3.7" fill="#C9A66B"/></g></svg>
+        </div>
+        <div class="corner-flower br">
+          <svg viewBox="0 0 24 24"><g transform="translate(12,12)"><circle r="3.4" fill="#9CAF88"/><circle r="3.4" cx="6" fill="#9CAF88"/><circle r="3.4" cx="3" cy="5.2" fill="#9CAF88"/><circle r="3.4" cx="3" cy="-5.2" fill="#9CAF88"/><circle r="1.8" cx="3" fill="#C9A66B"/></g></svg>
+        </div>
+        <div class="frame" tabindex="0" role="button" aria-label="Ver foto en grande: Nuestro lugar favorito">
+          <img src="CUMPLE\foto5.jpeg" alt="Nuestro lugar favorito">
+          <div class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+        </div>
+        <figcaption>Siempre esforzandonos</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <footer>
+    Hecho con <span class="heart">♥</span> para mamá
+  </footer>
+
+  <!-- Lightbox: ventana emergente para ver las fotos en grande -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">&times;</button>
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightboxImg');
+      var lightboxCaption = document.getElementById('lightboxCaption');
+      var closeBtn = document.getElementById('lightboxClose');
+
+      function openLightbox(src, alt, caption){
+        lightboxImg.src = src;
+        lightboxImg.alt = alt;
+        lightboxCaption.textContent = caption || '';
+        lightbox.classList.add('active');
+      }
+      function closeLightbox(){
+        lightbox.classList.remove('active');
+      }
+
+      document.querySelectorAll('.polaroid .frame').forEach(function(frame){
+        var img = frame.querySelector('img');
+        var caption = frame.closest('.polaroid').querySelector('figcaption');
+        var captionText = caption ? caption.textContent : '';
+
+        frame.addEventListener('click', function(){
+          openLightbox(img.src, img.alt, captionText);
+        });
+        frame.addEventListener('keydown', function(e){
+          if(e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            openLightbox(img.src, img.alt, captionText);
+          }
+        });
+      });
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function(e){
+        if(e.target === lightbox){ closeLightbox(); }
+      });
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape'){ closeLightbox(); }
+      });
+    })();
+  </script>
+
+</body>
+</html>
